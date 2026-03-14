@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply bg-brand-dark text-zinc-50 antialiased selection:bg-brand-yellow selection:text-black overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-black tracking-tight;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-brand-dark;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-800 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-yellow;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/[0.02] backdrop-blur-xl border border-white/[0.05] shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+  }
+  
+  .marketplace-card {
+    @apply relative overflow-hidden rounded-2xl bg-brand-surface border border-white/[0.05] transition-all duration-300 hover:border-white/[0.15] hover:bg-brand-surfaceHover flex flex-col;
+  }
+
+  .btn-primary {
+    @apply relative overflow-hidden bg-brand-yellow text-black font-bold py-3 px-6 rounded-xl transition-all duration-300 hover:bg-brand-yellowHover active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
